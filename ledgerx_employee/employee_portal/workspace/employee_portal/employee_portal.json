@@ -1,0 +1,81 @@
+{
+ "charts": [
+  {
+   "chart_name": "Penalties by Type",
+   "label": "Penalties by Type"
+  },
+  {
+   "chart_name": "Penalties per Month",
+   "label": "Penalties per Month"
+  }
+ ],
+ "content": "[{\"id\": \"ep_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Employee Portal</b></span>\", \"col\": 12}}, {\"id\": \"ep_nc_0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Draft Penalties\", \"col\": 3}}, {\"id\": \"ep_nc_1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Penalties\", \"col\": 3}}, {\"id\": \"ep_nc_2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Penalties Not Acknowledged\", \"col\": 3}}, {\"id\": \"ep_nc_3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Employee Access Overrides\", \"col\": 3}}, {\"id\": \"ep_ch_0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Penalties by Type\", \"col\": 6}}, {\"id\": \"ep_ch_1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Penalties per Month\", \"col\": 6}}, {\"id\": \"ep_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Penalty\", \"col\": 3}}, {\"id\": \"ep_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Penalty Type\", \"col\": 3}}, {\"id\": \"ep_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Access Override\", \"col\": 3}}, {\"id\": \"ep_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Portal Settings\", \"col\": 3}}]",
+ "creation": "2026-12-16 07:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "users",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Employee Portal",
+ "title": "Employee Portal",
+ "type": "Workspace",
+ "standard": 1,
+ "links": [],
+ "modified": "2026-12-16 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Employee Portal",
+ "name": "Employee Portal",
+ "number_cards": [
+  {
+   "number_card_name": "Draft Penalties",
+   "label": "Draft Penalties"
+  },
+  {
+   "number_card_name": "Active Penalties",
+   "label": "Active Penalties"
+  },
+  {
+   "number_card_name": "Penalties Not Acknowledged",
+   "label": "Penalties Not Acknowledged"
+  },
+  {
+   "number_card_name": "Employee Access Overrides",
+   "label": "Employee Access Overrides"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 36.0,
+ "shortcuts": [
+  {
+   "label": "Employee Penalty",
+   "link_to": "Employee Penalty",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Employee Penalty Type",
+   "link_to": "Employee Penalty Type",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Employee Access Override",
+   "link_to": "Employee Access Override",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Employee Portal Settings",
+   "link_to": "Employee Portal Settings",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ]
+}

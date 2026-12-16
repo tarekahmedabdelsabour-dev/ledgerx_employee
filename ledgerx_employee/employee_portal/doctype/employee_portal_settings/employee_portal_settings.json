@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 06:09:23.870730",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "defaults_section",
+  "allow_leave",
+  "allow_advance",
+  "column_break_1",
+  "allow_checkin",
+  "allow_attendance_request",
+  "message_section",
+  "blocked_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "What Employees May Do By Default",
+   "description": "Applies to every employee who has no override. HR staff are never limited."
+  },
+  {
+   "fieldname": "allow_leave",
+   "fieldtype": "Check",
+   "label": "Request Leave",
+   "default": "1"
+  },
+  {
+   "fieldname": "allow_advance",
+   "fieldtype": "Check",
+   "label": "Request an Advance",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_checkin",
+   "fieldtype": "Check",
+   "label": "Check In and Out",
+   "default": "1"
+  },
+  {
+   "fieldname": "allow_attendance_request",
+   "fieldtype": "Check",
+   "label": "Request Attendance",
+   "default": "1"
+  },
+  {
+   "fieldname": "message_section",
+   "fieldtype": "Section Break",
+   "label": "Message"
+  },
+  {
+   "fieldname": "blocked_note",
+   "fieldtype": "Data",
+   "label": "Extra Line For a Blocked Action",
+   "description": "Shown after the standard message, for example the HR phone number."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 06:09:23.870730",
+ "modified_by": "Administrator",
+ "module": "Employee Portal",
+ "name": "Employee Portal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "HR User"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "icon": "fa fa-cog",
+ "issingle": 1,
+ "track_changes": 1
+}

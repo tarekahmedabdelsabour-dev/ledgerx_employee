@@ -1,0 +1,22 @@
+{
+ "app": "ledgerx_employee",
+ "creation": "2026-12-16 07:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users-soft",
+   "link_to": "Employee Portal",
+   "link_type": "Sidebar",
+   "title": "Employee Portal"
+  }
+ ],
+ "modified": "2026-12-16 07:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "ledgerx_employee",
+ "owner": "Administrator",
+ "standard": 1
+}

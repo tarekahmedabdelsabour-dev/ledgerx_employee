@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 06:09:23.870730",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "choices_section",
+  "leave",
+  "advance",
+  "column_break_1",
+  "checkin",
+  "attendance_request",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "choices_section",
+   "fieldtype": "Section Break",
+   "label": "What This Employee May Do",
+   "description": "Default follows the portal settings. Allow or Block overrides them for this employee only."
+  },
+  {
+   "fieldname": "leave",
+   "fieldtype": "Select",
+   "label": "Request Leave",
+   "options": "Default\nAllow\nBlock",
+   "default": "Default",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "advance",
+   "fieldtype": "Select",
+   "label": "Request an Advance",
+   "options": "Default\nAllow\nBlock",
+   "default": "Default",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checkin",
+   "fieldtype": "Select",
+   "label": "Check In and Out",
+   "options": "Default\nAllow\nBlock",
+   "default": "Default",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "attendance_request",
+   "fieldtype": "Select",
+   "label": "Request Attendance",
+   "options": "Default\nAllow\nBlock",
+   "default": "Default",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 06:09:23.870730",
+ "modified_by": "Administrator",
+ "module": "Employee Portal",
+ "name": "Employee Access Override",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:employee",
+ "title_field": "employee_name",
+ "search_fields": "employee,employee_name",
+ "icon": "fa fa-lock",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

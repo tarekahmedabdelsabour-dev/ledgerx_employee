@@ -1,0 +1,21 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "docstatus": 0,
+ "creation": "2026-12-16 07:00:00.000000",
+ "modified": "2026-12-16 07:00:00.000000",
+ "doctype": "Number Card",
+ "document_type": "Employee Penalty",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Employee Penalty\", \"docstatus\", \"=\", 1], [\"Employee Penalty\", \"acknowledged\", \"=\", 0]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Penalties Not Acknowledged",
+ "module": "Employee Portal",
+ "name": "Penalties Not Acknowledged",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Weekly",
+ "type": "Document Type"
+}

@@ -1,0 +1,108 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="lx-hr" dir="{{ direction }}">
+	<h1 class="lx-title">{{ _("My HR") }}</h1>
+
+	{% if not employee %}
+	<p class="lx-muted">{{ _("Your user is not linked to an active employee record. Please contact HR.") }}</p>
+	{% else %}
+	<p class="lx-muted">{{ employee.employee_name | e }}</p>
+
+	<section class="lx-card">
+		<h2>{{ _("What you can do") }}</h2>
+		<ul class="lx-actions">
+			{% for a in actions %}
+			<li class="{{ 'ok' if a.allowed else 'no' }}">
+				<span>{{ _(a.label) }}</span>
+				<b>{{ _("Allowed") if a.allowed else _("Not allowed by HR") }}</b>
+			</li>
+			{% endfor %}
+		</ul>
+		<p><a class="lx-btn" href="/hrms">{{ _("Open the employee app") }}</a></p>
+		<p class="lx-links"><a href="/hrms/dashboard/leaves">{{ _("My leaves") }}</a> · <a href="/hrms/dashboard/attendance">{{ _("My attendance") }}</a> · <a href="/hrms/dashboard/salary-slips">{{ _("My salary slips") }}</a></p>
+	</section>
+
+	<section class="lx-card">
+		<h2>{{ _("Leave balance") }}</h2>
+		{% if balance_failed %}
+		<p class="lx-muted">{{ _("The leave balance could not be loaded. Open the employee app to see it.") }}</p>
+		{% elif not balance %}
+		<p class="lx-muted">{{ _("No leave has been allocated to you yet.") }}</p>
+		{% else %}
+		<div class="lx-scroll"><table class="lx-table">
+			<thead><tr><th>{{ _("Leave Type") }}</th><th>{{ _("Total") }}</th><th>{{ _("Taken") }}</th><th>{{ _("Pending approval") }}</th><th>{{ _("Remaining") }}</th></tr></thead>
+			<tbody>
+			{% for r in balance %}
+			<tr><td>{{ r.leave_type | e }}</td><td>{{ r.total }}</td><td>{{ r.taken }}</td><td>{{ r.pending }}</td><td><b>{{ r.remaining }}</b></td></tr>
+			{% endfor %}
+			</tbody>
+		</table></div>
+		{% endif %}
+	</section>
+
+	<section class="lx-card">
+		<h2>{{ _("My penalties") }}</h2>
+		{% if not penalties %}
+		<p class="lx-muted">{{ _("You have no penalties.") }}</p>
+		{% endif %}
+		{% for p in penalties %}
+		<article class="lx-pen">
+			<header><b>{{ p.penalty_type | e }}</b><span>{{ frappe.format_date(p.penalty_date) }}</span></header>
+			<p>{{ p.reason | e }}</p>
+			{% if p.deducts %}
+			<p class="lx-muted">{{ _("Deduction") }}: {{ p.amount }}{% if p.payroll_date %} · {{ _("Payroll Date") }}: {{ frappe.format_date(p.payroll_date) }}{% endif %}</p>
+			{% endif %}
+			{% if p.acknowledged %}
+			<p class="lx-muted">{{ _("You acknowledged this penalty.") }}</p>
+			{% else %}
+			<button class="lx-btn lx-ack" data-ack="{{ p.name | e }}" data-fail="{{ _('Could not save. Reload the page and try again.') }}">{{ _("I have seen this") }}</button>
+			{% endif %}
+		</article>
+		{% endfor %}
+	</section>
+	{% endif %}
+</div>
+
+<style>
+	.lx-hr { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; }
+	.lx-title { font-size: 1.5rem; margin: 8px 0 0; }
+	.lx-muted { color: #64748b; }
+	.lx-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+	.lx-card h2 { font-size: 1.05rem; margin: 0 0 10px; color: #0B2A5B; }
+	.lx-actions { list-style: none; padding: 0; margin: 0 0 12px; }
+	.lx-actions li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+	.lx-actions li.ok b { color: #0B5E78; }
+	.lx-actions li.no b { color: #b45309; }
+	.lx-btn { display: inline-block; background: #0B5E78; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 1rem; cursor: pointer; text-decoration: none; }
+	.lx-btn:hover { color: #fff; background: #0B2A5B; }
+	.lx-btn:focus-visible { outline: 3px solid #14B8A6; outline-offset: 2px; }
+	.lx-btn[disabled] { opacity: .6; cursor: default; }
+	.lx-links { margin: 10px 0 0; font-size: .95rem; }
+	.lx-scroll { overflow-x: auto; }
+	.lx-table { width: 100%; border-collapse: collapse; }
+	.lx-table th, .lx-table td { padding: 8px 6px; text-align: start; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+	.lx-pen { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+	.lx-pen header { display: flex; justify-content: space-between; gap: 12px; }
+	.lx-pen p { margin: 6px 0; }
+</style>
+{% endblock %}
+
+{% block script %}
+<script>
+	frappe.ready(function () {
+		document.querySelectorAll("[data-ack]").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				btn.disabled = true;
+				frappe.call({
+					method: "ledgerx_employee.api.acknowledge_penalty",
+					type: "POST",
+					args: { name: btn.getAttribute("data-ack") },
+					callback: function () { window.location.reload(); },
+					error: function () { btn.disabled = false; btn.textContent = btn.getAttribute("data-fail"); },
+				});
+			});
+		});
+	});
+</script>
+{% endblock %}
