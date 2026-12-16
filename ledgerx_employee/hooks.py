@@ -33,4 +33,5 @@ doc_events = {
 	"Employee Advance": {"before_insert": "ledgerx_employee.gate.advance"},
 	"Employee Checkin": {"before_insert": "ledgerx_employee.gate.checkin"},
 	"Attendance Request": {"before_insert": "ledgerx_employee.gate.attendance_request"},
+	"Additional Salary": {"before_cancel": "ledgerx_employee.guard.additional_salary_before_cancel"},
 }

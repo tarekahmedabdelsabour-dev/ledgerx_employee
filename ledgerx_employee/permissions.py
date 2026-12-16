@@ -8,7 +8,7 @@ def _staff(user):
 
 
 def _employee_of(user):
-	return frappe.db.get_value("Employee", {"user_id": user}, "name")
+	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name")
 
 
 def penalty_query(user=None):
@@ -22,11 +22,11 @@ def penalty_query(user=None):
 	return f"(`tabEmployee Penalty`.employee = {frappe.db.escape(employee)} and `tabEmployee Penalty`.docstatus = 1)"
 
 
-def penalty_has_permission(doc, user=None, permission_type=None):
+def penalty_has_permission(doc, user=None, ptype=None):
 	user = user or frappe.session.user
 	if _staff(user):
 		return True
-	if permission_type not in (None, "read"):
+	if ptype not in (None, "read"):
 		return False
 	employee = _employee_of(user)
 	return bool(employee) and doc.employee == employee and doc.docstatus == 1

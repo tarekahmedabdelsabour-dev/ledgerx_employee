@@ -56,7 +56,7 @@
 			{% if p.acknowledged %}
 			<p class="lx-muted">{{ _("You acknowledged this penalty.") }}</p>
 			{% else %}
-			<button class="lx-btn lx-ack" data-ack="{{ p.name | e }}" data-fail="{{ _('Could not save. Reload the page and try again.') }}">{{ _("I have seen this") }}</button>
+			<button class="lx-btn lx-ack" data-ack="{{ p.name | e }}" data-fail="{{ _('Could not save. Reload the page and try again.') | e }}">{{ _("I have seen this") }}</button>
 			{% endif %}
 		</article>
 		{% endfor %}

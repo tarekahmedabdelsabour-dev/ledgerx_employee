@@ -12,23 +12,33 @@ SYSTEM_FIELDS = ("additional_salary", "acknowledged", "acknowledged_on")
 class EmployeePenalty(Document):
 	def validate(self):
 		self._protect_system_fields()
+		if not self.employee or not self.penalty_type:
+			return  # Frappe reports the missing value itself
 		t = frappe.db.get_value("Employee Penalty Type", self.penalty_type, ["deducts", "salary_component", "enabled"], as_dict=True)
 		if not t:
 			frappe.throw(_("Penalty Type {0} does not exist.").format(self.penalty_type))
 		if self.is_new() and not t.enabled:
 			frappe.throw(_("Penalty Type {0} is disabled.").format(self.penalty_type))
-		emp = frappe.db.get_value("Employee", self.employee, ["company", "date_of_joining"], as_dict=True)
+		emp = frappe.db.get_value("Employee", self.employee, ["company", "date_of_joining", "relieving_date", "status"], as_dict=True)
+		if not emp:
+			frappe.throw(_("Employee {0} does not exist.").format(self.employee))
 		self.company = emp.company
 		self.deducts = 1 if t.deducts else 0
 		if not self.deducts:
 			self.amount = 0
 			self.payroll_date = None
 			self.deduction_days = 0
-		component_type = frappe.db.get_value("Salary Component", t.salary_component, "type") if t.salary_component else None
+		component = frappe.db.get_value("Salary Component", t.salary_component, ["type", "variable_based_on_taxable_salary"], as_dict=True) if t.salary_component else None
+		payroll_date = self.payroll_date and getdate(self.payroll_date)
+		has_structure = True
+		if self.deducts and payroll_date:
+			has_structure = bool(frappe.db.exists("Salary Structure Assignment", {"employee": self.employee, "docstatus": 1, "from_date": ["<=", payroll_date]}))
 		found = problems(
-			deducts=bool(t.deducts), amount=self.amount, payroll_date=self.payroll_date and getdate(self.payroll_date),
-			penalty_date=self.penalty_date and getdate(self.penalty_date), component_type=component_type,
+			deducts=bool(t.deducts), amount=self.amount, payroll_date=payroll_date,
+			penalty_date=self.penalty_date and getdate(self.penalty_date), component_type=component and component.type,
 			has_component=bool(t.salary_component), joining_date=emp.date_of_joining and getdate(emp.date_of_joining),
+			employee_active=emp.status == "Active", has_structure=has_structure, relieving_date=emp.relieving_date and getdate(emp.relieving_date),
+			component_tax_based=bool(component and component.variable_based_on_taxable_salary),
 		)
 		if found:
 			frappe.throw("<br>".join(_(PROBLEM_TEXT[c]) for c in found))
@@ -54,6 +64,7 @@ class EmployeePenalty(Document):
 		try:
 			doc = frappe.get_doc("Additional Salary", self.additional_salary)
 			doc.flags.ignore_permissions = True
+			doc.flags.from_penalty = True
 			doc.cancel()
 		except frappe.ValidationError:
 			frappe.log_error(title="ledgerx_employee: cancelling the penalty deduction failed")

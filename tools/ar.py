@@ -88,4 +88,11 @@ AR = {
 	"You acknowledged this penalty.": "لقد اطلعت على هذا الجزاء.",
 	"You have no penalties.": "ليس لديك جزاءات.",
 	"Your user is not linked to an active employee record. Please contact HR.": "مستخدمك غير مرتبط بسجل موظف نشط. برجاء التواصل مع الموارد البشرية.",
+	"A salary component that depends on taxable salary cannot be used for a penalty.": "لا يمكن استخدام مكوّن راتب يعتمد على الراتب الخاضع للضريبة في الجزاءات.",
+	"A deduction can only be taken from an active employee.": "لا يمكن الخصم إلا من موظف نشط.",
+	"The payroll date is before the employee joined.": "تاريخ الراتب قبل تاريخ التحاق الموظف.",
+	"The payroll date is after the employee's relieving date.": "تاريخ الراتب بعد تاريخ انتهاء خدمة الموظف.",
+	"The employee has no submitted salary structure assignment starting on or before the payroll date.": "ليس للموظف تعيين هيكل راتب معتمد يبدأ في تاريخ الراتب أو قبله.",
+	"Employee {0} does not exist.": "الموظف {0} غير موجود.",
+	"This deduction belongs to penalty {0}. Cancel the penalty instead.": "هذا الخصم تابع للجزاء {0}. ألغِ الجزاء بدلاً منه.",
 }

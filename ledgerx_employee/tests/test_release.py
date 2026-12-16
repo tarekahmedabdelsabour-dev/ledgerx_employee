@@ -122,7 +122,8 @@ def test_the_gate_fails_open_and_throws_outside_its_try():
 def test_an_employee_sees_only_his_own_submitted_penalties():
 	src = _src("permissions.py")
 	assert "docstatus = 1" in src and "frappe.db.escape(employee)" in src and '"1=0"' in src
-	assert 'permission_type not in (None, "read")' in src
+	assert 'ptype not in (None, "read")' in src and "def penalty_has_permission(doc, user=None, ptype=None)" in src
+	assert '"status": "Active"' in src
 	hooks = _src("hooks.py")
 	assert "ledgerx_employee.permissions.penalty_query" in hooks and "ledgerx_employee.permissions.penalty_has_permission" in hooks
 
@@ -193,6 +194,21 @@ def test_the_leave_balance_fails_soft():
 def test_required_apps_include_hrms_and_the_icon_is_registered():
 	hooks = _src("hooks.py")
 	assert 'required_apps = ["erpnext", "hrms"]' in hooks and "employee.svg" in hooks
+
+
+def test_a_penalty_deduction_is_cancelled_only_through_the_penalty():
+	assert '"Additional Salary": {"before_cancel": "ledgerx_employee.guard.additional_salary_before_cancel"}' in _src("hooks.py")
+	guard = _src("guard.py")
+	assert 'doc.flags.get("from_penalty")' in guard and "docstatus\") == 1" in guard
+	assert "doc.flags.from_penalty = True" in _src("employee_portal", "doctype", "employee_penalty", "employee_penalty.py")
+
+
+def test_hrms_requirements_are_checked_when_the_penalty_is_saved():
+	src = _src("employee_portal", "doctype", "employee_penalty", "employee_penalty.py")
+	for needle in ("Salary Structure Assignment", "relieving_date", "employee_active=", "variable_based_on_taxable_salary"):
+		assert needle in src, needle
+	assert "if not self.employee or not self.penalty_type:" in src and "if not emp:" in src
+	assert '"overwrite_salary_structure_amount": 0' in ast.unparse(ast.parse(_src("engine", "penalty.py"))).replace("'", '"')
 
 
 def test_version():

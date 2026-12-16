@@ -96,11 +96,29 @@ def test_a_penalty_cannot_predate_the_joining_date():
 	assert _p(joining_date=None) == []
 
 
+def test_a_deduction_needs_what_hrms_additional_salary_needs():
+	assert "employee_not_active" in _p(employee_active=False)
+	assert "no_salary_structure" in _p(has_structure=False)
+	assert "pay_date_before_joining" in _p(payroll_date=D(2019, 12, 31), penalty_date=D(2019, 12, 31), joining_date=D(2020, 1, 1))
+	assert "pay_date_after_relieving" in _p(relieving_date=D(2026, 12, 15))
+	assert _p(relieving_date=D(2026, 12, 31)) == []
+
+
+def test_a_warning_never_needs_a_salary_structure_or_an_active_employee():
+	assert problems(deducts=False, amount=0, payroll_date=None, penalty_date=D(2026, 12, 10), component_type=None, has_component=False,
+		joining_date=None, employee_active=False, has_structure=False) == []
+
+
+def test_a_component_based_on_taxable_salary_cannot_carry_a_penalty():
+	assert "component_tax_based" in _p(component_tax_based=True)
+	assert _p(component_tax_based=False) == []
+
+
 def test_salary_payload_is_a_one_off_deduction_linked_back_to_the_penalty():
 	p = salary_payload(employee="HR-EMP-1", component="Penalty", amount=125.5, company="X", currency="EGP", payroll_date=D(2026, 12, 31), penalty="EP-2026-00001")
 	assert p == {
 		"doctype": "Additional Salary", "employee": "HR-EMP-1", "salary_component": "Penalty", "amount": 125.5, "company": "X",
-		"currency": "EGP", "payroll_date": D(2026, 12, 31), "is_recurring": 0, "overwrite_salary_structure_amount": 1,
+		"currency": "EGP", "payroll_date": D(2026, 12, 31), "is_recurring": 0, "overwrite_salary_structure_amount": 0,
 		"ref_doctype": "Employee Penalty", "ref_docname": "EP-2026-00001",
 	}
 
