@@ -181,8 +181,19 @@ def test_the_page_escapes_every_value_that_comes_from_data():
 		assert re.search(r"\{\{\s*" + re.escape(needle) + r"\s*\|\s*e\s*\}\}", html), needle
 
 
+def test_every_page_controller_is_named_the_way_frappe_looks_for_it():
+	"""Frappe turns the hyphens of a page name into underscores when it looks for the .py next to the .html,
+	so my-hr.html needs my_hr.py. A hyphenated .py is never loaded and the page renders with no data."""
+	www = os.path.join(PKG, "www")
+	assert os.path.exists(os.path.join(www, "__init__.py"))
+	for html in glob.glob(os.path.join(www, "*.html")):
+		base = os.path.splitext(os.path.basename(html))[0]
+		assert os.path.exists(os.path.join(www, base.replace("-", "_") + ".py")), base
+	assert not [p for p in glob.glob(os.path.join(www, "*.py")) if "-" in os.path.basename(p)]
+
+
 def test_the_page_needs_a_login_and_is_never_cached():
-	src = _src("www", "my-hr.py")
+	src = _src("www", "my_hr.py")
 	assert "no_cache = 1" in src and 'frappe.session.user == "Guest"' in src
 
 
